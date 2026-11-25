@@ -21,6 +21,9 @@
 │   ├── app/content/catalog.py # база знаний AI-консультанта
 │   ├── alembic/               # миграции
 │   └── tests/                 # pytest: API, заявки, стриминг, парсер маркера, синк цен
+├── bot/                       # Telegram-бот заявок: aiogram, SQLite, long polling
+│   ├── app/                   # приём заявок, рассылка, вход по логину и паролю
+│   └── README.md              # настройка токена, доступов и деплой
 ├── nginx/                     # конфигурация reverse proxy
 ├── docker-compose.yml         # db + backend + frontend + nginx
 └── .env.example               # шаблон переменных окружения

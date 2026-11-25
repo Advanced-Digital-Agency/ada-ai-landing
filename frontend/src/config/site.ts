@@ -15,8 +15,8 @@ export const site = {
 
   contacts: {
     // Замените на реальный аккаунт перед публикацией
-    telegram: "https://t.me/Savvachca",
-    telegramHandle: "@Savvachca",
+    telegram: "https://t.me/SavvaTochilin",
+    telegramHandle: "@SavvaTochilin",
     email: "savva.toch@gmail.com",
     /** Город/регион для Schema.org. Формат: "Ru" или "Moscow, RU" */
     areaServed: "RU",

@@ -14,7 +14,7 @@ HOST="${HOST:-root@178.212.15.6}"
 REMOTE_DIR="${REMOTE_DIR:-/opt/ada}"
 
 # Сервер собирает только frontend и backend; исходники витрин и прочее ему не нужны.
-ARCHIVE_PATHS=(frontend backend nginx scripts docker-compose.yml README.md .gitattributes)
+ARCHIVE_PATHS=(frontend backend bot nginx scripts docker-compose.yml README.md .gitattributes)
 
 SSH=(ssh -i "$SSH_KEY" -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$HOST")
 
@@ -35,7 +35,7 @@ cp -a /tmp/ada-deploy/. .
 rm -rf /tmp/ada-deploy
 echo "===== deploy \$(date -u +%FT%TZ) $revision =====" >> deploy.log
 # nginx из compose не поднимаем: 80/443 на хосте держит Caddy, он же терминирует TLS.
-docker compose up -d --build frontend backend >> deploy.log 2>&1
+docker compose up -d --build frontend backend bot >> deploy.log 2>&1
 status=\$?
 docker compose rm -f nginx >> deploy.log 2>&1 || true
 exit \$status

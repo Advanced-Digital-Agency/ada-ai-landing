@@ -42,6 +42,12 @@ class Settings(BaseSettings):
     telegram_chat_id: str = ""
     telegram_timeout_seconds: float = 8.0
 
+    # --- Бот заявок (сервис bot/) ---
+    # Внутренний адрес приёмника заявок; порт наружу не публикуется.
+    bot_intake_url: str = ""
+    bot_intake_secret: str = ""
+    bot_intake_timeout_seconds: float = 5.0
+
     # --- LLM ---
     llm_provider: Literal["openai", "anthropic", "disabled"] = "openai"
     llm_api_key: str = ""
@@ -87,8 +93,17 @@ class Settings(BaseSettings):
         return self.llm_provider != "disabled" and bool(self.llm_api_key)
 
     @property
-    def telegram_configured(self) -> bool:
+    def telegram_direct_configured(self) -> bool:
         return bool(self.telegram_bot_token and self.telegram_chat_id)
+
+    @property
+    def bot_intake_configured(self) -> bool:
+        return bool(self.bot_intake_url and self.bot_intake_secret)
+
+    @property
+    def telegram_configured(self) -> bool:
+        """Уведомления работают, если настроен бот или прямой Bot API."""
+        return self.bot_intake_configured or self.telegram_direct_configured
 
     @property
     def is_production(self) -> bool:

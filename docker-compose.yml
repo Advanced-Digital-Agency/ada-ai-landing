@@ -39,6 +39,9 @@ services:
       APP_ENV: production
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-ada}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-ada}
       TRUST_PROXY_HEADERS: "true"
+      # Заявки уходят в сервис bot/ по внутренней сети; если он недоступен —
+      # backend сам отправит уведомление напрямую через Bot API.
+      BOT_INTAKE_URL: ${BOT_INTAKE_URL:-http://bot:8081/internal/leads}
     depends_on:
       db:
         condition: service_healthy
@@ -48,6 +51,23 @@ services:
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
+
+  bot:
+    build:
+      context: ./bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      BOT_DB_PATH: /data/bot.db
+      ADA_API_URL: http://backend:8000
+    volumes:
+      - botdata:/data
+    expose:
+      - "8081"
+    mem_limit: 192m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
 
   frontend:
     build:
@@ -92,3 +112,4 @@ services:
 
 volumes:
   pgdata:
+  botdata:
