@@ -33,7 +33,7 @@ export function Hero() {
             </span>
 
             <h1 className="mt-6 text-display">
-              Сайт или сервис{" "}
+              Готовый сервис{" "}
               <span className="text-lime">под ключ</span>
             </h1>
 

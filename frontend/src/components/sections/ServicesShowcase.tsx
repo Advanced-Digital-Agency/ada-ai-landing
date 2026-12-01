@@ -12,7 +12,7 @@ type ServiceGroup = {
   lead: string;
   items: { label: string; href: string }[];
   price?: string;
-  cta: { label: string; href: string };
+  cta?: { label: string; href: string };
   icon: LucideIcon;
   tone: {
     card: string;
@@ -75,7 +75,6 @@ const groups: ServiceGroup[] = [
       { label: "Администрирование серверов", href: "/server-administration" },
       { label: "Управление базами данных", href: "/database-management" },
     ],
-    cta: { label: "Тарифы", href: "/maintenance" },
     icon: ServerCog,
     tone: {
       card: "border-line bg-tint-blue",
@@ -218,16 +217,18 @@ export function ServicesShowcase() {
                   ) : (
                     <span />
                   )}
-                  <Link
-                    href={group.cta.href}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.78rem] font-semibold transition-colors",
-                      group.tone.cta,
-                    )}
-                  >
-                    {group.cta.label}
-                    <ArrowRight className="size-3.5" aria-hidden />
-                  </Link>
+                  {group.cta && (
+                    <Link
+                      href={group.cta.href}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[0.78rem] font-semibold transition-colors",
+                        group.tone.cta,
+                      )}
+                    >
+                      {group.cta.label}
+                      <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                  )}
                 </div>
               </div>
             );
