@@ -52,17 +52,6 @@ export function WorksSection({ showHeading = true }: { showHeading?: boolean }) 
 
                   <p className="mt-3 text-[0.86rem] leading-relaxed text-ink-muted">{work.summary}</p>
 
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {work.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-line px-2.5 py-1 text-[0.68rem] text-ink-muted"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-
                   <span className="mt-5 inline-flex items-center gap-1 text-[0.82rem] font-semibold text-brand">
                     Открыть сайт
                     <span aria-hidden>→</span>

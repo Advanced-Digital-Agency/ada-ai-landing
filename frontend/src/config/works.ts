@@ -9,7 +9,6 @@ export type Work = {
   /** Что за проект и в каком формате */
   discipline: string;
   summary: string;
-  tags: string[];
   href: string;
   cover: string;
   coverAlt: string;
@@ -22,7 +21,6 @@ export const works: Work[] = [
     discipline: "Инженерно-строительная компания · корпоративный сайт",
     summary:
       "Пять страниц с собственной дизайн-системой: направления с интерактивным переключателем, концептуальные кейсы с фильтром, схема этапов и форма обращения.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     href: "/works/conterra",
     cover: "/works-covers/conterra.jpg",
     coverAlt: "Первый экран корпоративного сайта CONTERRA со светлой архитектурной фотографией",
@@ -33,7 +31,6 @@ export const works: Work[] = [
     discipline: "Промышленная B2B-компания · одностраничный сайт",
     summary:
       "Лендинг поставщика оборудования: четыре направления, каталог с фильтрами и карточками товаров, инженерный подход, отрасли и форма подбора.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     href: "/works/nordline",
     cover: "/works-covers/nordline.jpg",
     coverAlt: "Первый экран концепт-сайта NORDLINE с промышленным цехом",
@@ -44,7 +41,6 @@ export const works: Work[] = [
     discipline: "Архитектурное бюро · многостраничный сайт",
     summary:
       "Сайт бюро на английском: каталог из шести объектов, страницы проектов, раздел о студии и форма запроса с бюджетом и типом проекта.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     href: "/works/aureon",
     cover: "/works-covers/aureon.jpg",
     coverAlt: "Первый экран концепт-сайта AUREON с домом среди сосен",
@@ -55,7 +51,6 @@ export const works: Work[] = [
     discipline: "Ресторан средиземноморской кухни · одностраничный сайт",
     summary:
       "Тёплая редакционная витрина ресторана: сезонное меню с переключателем форматов, история шефа, галерея зала и форма брони с проверкой полей.",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     href: "/works/olea",
     cover: "/works-covers/olea.jpg",
     coverAlt: "Зал ресторана OLEA с терракотовыми стенами, оливковыми банкетками и свечами",

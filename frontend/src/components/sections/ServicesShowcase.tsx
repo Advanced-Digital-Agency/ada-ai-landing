@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Brain, Code, ServerCog } from "lucide-react";
+import { ArrowRight, Code, ServerCog } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { formatPrice } from "@/config/pricing";
 import { LinkButton } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ type ServiceGroup = {
   title: string;
   lead: string;
   items: { label: string; href: string }[];
-  price: string;
+  price?: string;
   cta: { label: string; href: string };
   icon: LucideIcon;
   tone: {
@@ -64,37 +64,6 @@ const groups: ServiceGroup[] = [
   },
   {
     number: "02",
-    badge: "основное направление",
-    title: "AI и автоматизация",
-    lead: "AI-помощники и автоматизация процессов, которые снимают ручную работу и ускоряют ответы клиентам.",
-    items: [
-      { label: "AI-ассистенты", href: "/ai-development" },
-      { label: "AI-консультанты на сайте", href: "/ai-development" },
-      { label: "Автоматизация заявок", href: "/automation" },
-      { label: "Автоматизация документов", href: "/automation" },
-      { label: "Интеграция AI с CRM и API", href: "/ai-development" },
-      { label: "Внутренние AI-инструменты", href: "/ai-development" },
-    ],
-    price: formatPrice(12000),
-    cta: { label: "AI-разработка", href: "/ai-development" },
-    icon: Brain,
-    tone: {
-      card: "border-line bg-tint-violet",
-      glow: "bg-accent-violet/15",
-      number: "text-accent-violet/10",
-      icon: "bg-white text-accent-violet ring-1 ring-line",
-      badge: "bg-white/70 text-ink-muted",
-      title: "text-ink",
-      lead: "text-ink-muted",
-      item: "text-ink/80 hover:text-accent-violet",
-      itemDot: "bg-accent-violet/50",
-      divider: "border-line",
-      price: "text-ink",
-      cta: "bg-ink text-white hover:bg-ink-deep",
-    },
-  },
-  {
-    number: "03",
     badge: "дополнительное направление",
     title: "Интеграции и IT-поддержка",
     lead: "Связываем сервисы между собой и держим продукт в рабочем состоянии после запуска.",
@@ -106,7 +75,6 @@ const groups: ServiceGroup[] = [
       { label: "Администрирование серверов", href: "/server-administration" },
       { label: "Управление базами данных", href: "/database-management" },
     ],
-    price: `${formatPrice(1490)}/мес`,
     cta: { label: "Тарифы", href: "/maintenance" },
     icon: ServerCog,
     tone: {
@@ -136,10 +104,10 @@ export function ServicesShowcase() {
               <span className="h-px w-7 bg-brand" aria-hidden />
               <p className="eyebrow">Что мы делаем</p>
             </div>
-            <h2 className="mt-4 text-h2 text-ink">Сайты и веб-разработка, усиленные AI</h2>
+            <h2 className="mt-4 text-h2 text-ink">Сайты, веб-разработка и поддержка</h2>
             <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-ink-muted">
-              Разработка сайтов и веб-приложений — основа работы студии. AI и автоматизация
-              усиливают продукт, а интеграции и поддержка держат его в рабочем состоянии.
+              Разработка сайтов и веб-приложений — основа работы студии, а интеграции и
+              техническая поддержка держат продукт в рабочем состоянии после запуска.
             </p>
           </div>
           <LinkButton href="/pricing" variant="secondary" withArrow className="shrink-0">
@@ -228,24 +196,28 @@ export function ServicesShowcase() {
                 </ul>
 
                 <div className="relative mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pt-1 md:mt-auto md:pt-4">
-                  <div>
-                    <p
-                      className={cn(
-                        "text-[0.6rem] uppercase tracking-[0.12em] opacity-60",
-                        group.tone.title,
-                      )}
-                    >
-                      Стоимость
-                    </p>
-                    <p
-                      className={cn(
-                        "mt-0.5 whitespace-nowrap text-[1.05rem] font-semibold",
-                        group.tone.price,
-                      )}
-                    >
-                      {group.price}
-                    </p>
-                  </div>
+                  {group.price ? (
+                    <div>
+                      <p
+                        className={cn(
+                          "text-[0.6rem] uppercase tracking-[0.12em] opacity-60",
+                          group.tone.title,
+                        )}
+                      >
+                        Стоимость
+                      </p>
+                      <p
+                        className={cn(
+                          "mt-0.5 whitespace-nowrap text-[1.05rem] font-semibold",
+                          group.tone.price,
+                        )}
+                      >
+                        {group.price}
+                      </p>
+                    </div>
+                  ) : (
+                    <span />
+                  )}
                   <Link
                     href={group.cta.href}
                     className={cn(

@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 
 const priceRows = [
   { title: "Лендинг", note: "Страница + форма заявки", price: "от 7 000 ₽", href: "/web-development" },
   { title: "Корпоративный сайт", note: "Разделы, SEO, аналитика", price: "от 15 000 ₽", href: "/web-development" },
   { title: "Telegram-бот", note: "Заявки и уведомления", price: "от 5 000 ₽", href: "/chatbots" },
-  { title: "AI-агент", note: "Ответы по вашим данным", price: "от 12 000 ₽", href: "/ai-development" },
 ];
 
 const facts = [
@@ -15,8 +14,6 @@ const facts = [
   { value: "от 1 490 ₽", label: "поддержка в месяц" },
   { value: "100%", label: "код и доступы остаются у вас" },
 ];
-
-const guarantees = ["Оценка бесплатно", "Договор и поэтапная оплата", "Ответ в течение рабочего дня"];
 
 export function Hero() {
   return (
@@ -32,11 +29,11 @@ export function Hero() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[0.74rem] font-medium text-white/75">
               <span className="size-1.5 rounded-full bg-lime" aria-hidden />
-              Студия веб-разработки и AI-автоматизации · ADA
+              Студия веб-разработки и IT-поддержки · ADA
             </span>
 
             <h1 className="mt-6 text-display">
-              Сайт, сервис или AI-бот{" "}
+              Сайт или сервис{" "}
               <span className="text-lime">под ключ</span>
             </h1>
 
@@ -57,15 +54,6 @@ export function Hero() {
                 Цены и тарифы
               </LinkButton>
             </div>
-
-            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-              {guarantees.map((item) => (
-                <li key={item} className="flex items-center gap-1.5 text-[0.8rem] text-white/55">
-                  <Check className="size-3.5 text-lime" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div className="relative">

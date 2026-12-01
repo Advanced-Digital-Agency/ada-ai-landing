@@ -3,10 +3,9 @@
 import { usePathname } from "next/navigation";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { AIConsultant } from "@/components/ai/AIConsultant";
 
 /**
- * Админ-панель живёт без публичной шапки, подвала и AI-консультанта:
+ * Админ-панель живёт без публичной шапки и подвала:
  * остальным страницам обвязка нужна как раньше.
  */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
@@ -21,7 +20,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <AIConsultant />
     </>
   );
 }
