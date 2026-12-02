@@ -28,13 +28,13 @@ export const works: Work[] = [
   },
   {
     slug: "nordline",
-    name: "NORDLINE",
+    name: "URAL STEEL",
     discipline: "Промышленная B2B-компания · одностраничный сайт",
     summary:
       "Лендинг поставщика оборудования: четыре направления, каталог с фильтрами и карточками товаров, инженерный подход, отрасли и форма подбора.",
     href: "/works/nordline",
     cover: "/works-covers/nordline.jpg",
-    coverAlt: "Первый экран концепт-сайта NORDLINE с промышленным цехом",
+    coverAlt: "Первый экран концепт-сайта URAL STEEL с промышленным цехом",
   },
   {
     slug: "aureon",

@@ -104,8 +104,8 @@ export function LeadForm() {
       setStatus((current) => (current === "success" ? "idle" : current));
     };
 
-    window.addEventListener("nordline:interest", onInterest);
-    return () => window.removeEventListener("nordline:interest", onInterest);
+    window.addEventListener("uralsteel:interest", onInterest);
+    return () => window.removeEventListener("uralsteel:interest", onInterest);
   }, []);
 
   const update = (field: keyof Fields) => (value: string) => {
@@ -138,7 +138,7 @@ export function LeadForm() {
       const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, source: "nordline-landing" }),
+        body: JSON.stringify({ ...values, source: "uralsteel-landing" }),
       });
 
       if (!response.ok) {
@@ -174,8 +174,8 @@ export function LeadForm() {
           </h3>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-graphite/70">
             {STATIC_DEMO
-              ? "Это статическая копия концепта в портфолио ADA: заявка никуда не отправляется и не сохраняется. NORDLINE — вымышленная компания, сайт создан как демонстрация дизайна и вёрстки."
-              : "Данные отправлены на сервер демонстрационного проекта и записаны в журнал заявок. Реальная передача в NORDLINE не выполняется — компания и сайт являются концептом."}
+              ? "Это статическая копия концепта в портфолио ADA: заявка никуда не отправляется и не сохраняется. Сайт создан как демонстрация дизайна и вёрстки."
+              : "Данные отправлены на сервер демонстрационного проекта и записаны в журнал заявок. Реальная передача не выполняется — сайт является концептом."}
           </p>
 
           <dl className="mt-6 grid gap-x-6 border-t border-graphite/15 pt-4 sm:grid-cols-2">

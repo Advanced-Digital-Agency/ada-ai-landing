@@ -6,9 +6,9 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col bg-dark text-paper">
       <div className="shell flex h-20 items-center">
-        <Link href="/" className="flex items-center gap-3" aria-label="NORDLINE — на главную">
+        <Link href="/" className="flex items-center gap-3" aria-label="URAL STEEL — на главную">
           <LogoMark className="h-8 w-8" />
-          <span className="text-[1.05rem] font-extrabold tracking-[0.16em]">NORDLINE</span>
+          <span className="text-[1.05rem] font-extrabold tracking-[0.16em]">URAL STEEL</span>
         </Link>
       </div>
       <div className="shell flex flex-1 flex-col justify-center pb-20">

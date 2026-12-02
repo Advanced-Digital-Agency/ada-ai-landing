@@ -13,8 +13,8 @@ const staticDemo = process.env.NEXT_PUBLIC_STATIC_DEMO === "1";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.WORKS_SITE_ORIGIN ?? "https://example.com"),
   title: {
-    default: "NORDLINE — инженерные решения и оборудование для промышленности",
-    template: "%s — NORDLINE",
+    default: "URAL STEEL — инженерные решения и оборудование для промышленности",
+    template: "%s — URAL STEEL",
   },
   description:
     "Поставка промышленного оборудования, гидравлических систем, конвейерных решений и комплектующих для производственных предприятий России. Подбор под задачу, проверка совместимости, сопровождение поставки.",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ru_RU",
     url: "/",
-    siteName: "NORDLINE",
-    title: "NORDLINE — инженерные решения и оборудование для промышленности",
+    siteName: "URAL STEEL",
+    title: "URAL STEEL — инженерные решения и оборудование для промышленности",
     description:
       "Оборудование, комплектующие и комплексные решения для предприятий, где важны надёжность, точность и стабильность процессов.",
     images: [
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: `${worksBasePath}/images/hero-hall.jpg`,
         width: 1392,
         height: 752,
-        alt: "Промышленный цех NORDLINE",
+        alt: "Промышленный цех URAL STEEL",
       },
     ],
   },

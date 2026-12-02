@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     contact,
     direction,
     comment,
-    source: asText(body.source, 80) || "nordline-landing",
+    source: asText(body.source, 80) || "uralsteel-landing",
   };
 
   try {
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     await fs.mkdir(dataDir, { recursive: true });
     await fs.appendFile(path.join(dataDir, "leads.jsonl"), `${JSON.stringify(record)}\n`, "utf8");
   } catch (error) {
-    console.error("[nordline] lead storage failed", error);
+    console.error("[uralsteel] lead storage failed", error);
     return Response.json({ error: "Не удалось сохранить заявку." }, { status: 500 });
   }
 

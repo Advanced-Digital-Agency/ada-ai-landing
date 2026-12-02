@@ -30,7 +30,7 @@ export function Catalog() {
   const requestQuote = (product: Product) => {
     const interest = categoryToInterest[product.category];
     setActiveId(null);
-    window.dispatchEvent(new CustomEvent<string>("nordline:interest", { detail: interest }));
+    window.dispatchEvent(new CustomEvent<string>("uralsteel:interest", { detail: interest }));
 
     window.setTimeout(() => {
       document.getElementById("contacts")?.scrollIntoView({

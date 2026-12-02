@@ -50,12 +50,12 @@ export function Header() {
           href="#top"
           onClick={() => setOpen(false)}
           className="flex items-center gap-3"
-          aria-label="NORDLINE — в начало страницы"
+          aria-label="URAL STEEL — в начало страницы"
         >
           <LogoMark className="h-8 w-8" />
           <span className="flex flex-col leading-none">
             <span className="text-[1rem] font-extrabold tracking-[0.16em] md:text-[1.1rem]">
-              NORDLINE
+              URAL STEEL
             </span>
             <span
               className={cn(

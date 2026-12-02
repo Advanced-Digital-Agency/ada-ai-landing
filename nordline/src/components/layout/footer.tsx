@@ -9,10 +9,10 @@ export function Footer() {
       <div className="shell py-14 md:py-16">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <a href="#top" className="flex items-center gap-3" aria-label="NORDLINE — в начало страницы">
+            <a href="#top" className="flex items-center gap-3" aria-label="URAL STEEL — в начало страницы">
               <LogoMark className="h-9 w-9" />
               <span className="flex flex-col leading-none">
-                <span className="text-[1.1rem] font-extrabold tracking-[0.16em]">NORDLINE</span>
+                <span className="text-[1.1rem] font-extrabold tracking-[0.16em]">URAL STEEL</span>
                 <span className="label mt-1.5 text-[0.5rem] text-paper/70">промышленные системы</span>
               </span>
             </a>
@@ -94,7 +94,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-paper/12 pt-6 md:flex-row md:items-center md:justify-between">
           <p className="label text-[0.5625rem] tracking-[0.1em] text-paper/50">
-            © 2026 NORDLINE · демонстрационный концепт
+            © 2026 URAL STEEL · демонстрационный концепт
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <PrivacyDialog />
