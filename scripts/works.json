@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "conterra",
+    "repo": "Advanced-Digital-Agency/conterra",
+    "kind": "next",
+    "local": "conterra",
+    "cover": "public/images/hero-business-center.jpg"
+  },
+  {
+    "slug": "aureon",
+    "repo": "Advanced-Digital-Agency/aureon",
+    "kind": "next",
+    "local": "aureon",
+    "cover": "public/images/hero-villa.jpg"
+  },
+  {
+    "slug": "nordline",
+    "repo": "Advanced-Digital-Agency/nordline",
+    "kind": "next",
+    "local": "nordline",
+    "cover": "public/images/hero-hall.jpg"
+  },
+  {
+    "slug": "olea",
+    "repo": "Advanced-Digital-Agency/olea",
+    "kind": "next",
+    "local": "olea",
+    "cover": "public/images/hero-room.jpg"
+  },
+  {
+    "slug": "snabprom",
+    "repo": "Advanced-Digital-Agency/Snabprom",
+    "kind": "vite",
+    "out": "dist",
+    "cover": "public/images/hero.jpg"
+  },
+  {
+    "slug": "book-cafe",
+    "repo": "Advanced-Digital-Agency/Book-cafe",
+    "kind": "vite",
+    "out": "dist/client",
+    "cover": "public/images/photo-hall.jpg"
+  }
+]

@@ -1,7 +1,8 @@
 /**
  * Концепт-сайты студии. Собираются в статику и живут на этом же домене
  * как самостоятельные страницы: /works/<slug>.
- * Исходники — каталоги в корне репозитория, сборка — scripts/build-works.mjs.
+ * Исходники — отдельные репозитории организации Advanced-Digital-Agency,
+ * список и сборка — scripts/works.json и scripts/build-works.mjs.
  */
 export type Work = {
   slug: string;
@@ -54,5 +55,25 @@ export const works: Work[] = [
     href: "/works/olea",
     cover: "/works-covers/olea.jpg",
     coverAlt: "Зал ресторана OLEA с терракотовыми стенами, оливковыми банкетками и свечами",
+  },
+  {
+    slug: "snabprom",
+    name: "СНАБПРОМ",
+    discipline: "Поставки промышленного оборудования · корпоративный лендинг",
+    summary:
+      "Лендинг поставщика оборудования из Китая: шесть направлений, услуги полного цикла, этапы работы, условия EXW/CIF/DDP и форма запроса с валидацией.",
+    href: "/works/snabprom",
+    cover: "/works-covers/snabprom.jpg",
+    coverAlt: "Первый экран лендинга СНАБПРОМ с промышленным оборудованием",
+  },
+  {
+    slug: "book-cafe",
+    name: "BOOK CAFE",
+    discipline: "Кофейня в Моршанске · лендинг с меню",
+    summary:
+      "Витрина кофейни с отдельной страницей меню: галерея зала, хиты, график работы, контакты и категории меню с ценами.",
+    href: "/works/book-cafe",
+    cover: "/works-covers/book-cafe.jpg",
+    coverAlt: "Зал кофейни Book Cafe с книжными полками и бирюзовым светом",
   },
 ];

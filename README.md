@@ -31,32 +31,41 @@
 
 ### Концепт-сайты в портфолио (`/works`)
 
-Каталоги `conterra/`, `aureon/`, `nordline/` и `olea/` — самостоятельные
-Next.js-приложения: концепты инженерно-строительной компании, архитектурного бюро,
-промышленной B2B-компании и ресторана. На основном сайте они опубликованы как
-страницы того же домена, без отдельного поддомена и контейнера:
+Каждая витрина живёт в отдельном репозитории организации
+[Advanced-Digital-Agency](https://github.com/orgs/Advanced-Digital-Agency/repositories)
+и публикуется страницей этого же домена, без поддомена и отдельного контейнера:
 
-- `https://ada-ai.ru/works/conterra` — главная, о компании, услуги, проекты с кейсами, контакты
-- `https://ada-ai.ru/works/aureon` — каталог объектов, страницы проектов, студия, контакты
-- `https://ada-ai.ru/works/nordline` — лендинг с каталогом, фильтрами и формой заявки
-- `https://ada-ai.ru/works/olea` — редакционная витрина ресторана с меню и формой брони
+| Страница | Репозиторий | Стек |
+|---|---|---|
+| `/works/conterra` | `conterra` | Next.js (экспорт), главная, о компании, услуги, проекты, контакты |
+| `/works/aureon` | `aureon` | Next.js (экспорт), каталог объектов, страницы проектов, студия |
+| `/works/nordline` | `nordline` | Next.js (экспорт), лендинг с каталогом и фильтрами |
+| `/works/olea` | `olea` | Next.js (экспорт), витрина ресторана с меню и бронью |
+| `/works/snabprom` | `Snabprom` | React + Vite, лендинг поставщика оборудования |
+| `/works/book-cafe` | `Book-cafe` | React + Vite, лендинг кофейни с меню |
+
+Список витрин и их репозиториев — `scripts/works.json`. Скрипт
+`scripts/build-works.mjs` скачивает свежие исходники из GitHub в `.works-src/<slug>`,
+собирает статику под `/works/<slug>`, кладёт её в `frontend/public/works/<slug>`, обложку —
+в `frontend/public/works-covers/`, и пишет маршруты в `frontend/works-routes.json`.
+Реврайты `/works/... → ...html` — в `frontend/next.config.ts`.
+
+Правка в репозитории витрины попадает на сайт публикацией ADA:
+
+```bash
+bash scripts/publish.sh
+```
+
+Скрипт пересобирает витрины из свежих исходников, коммитит статику и вызывает
+`scripts/deploy.sh`. Работа без сети: `WORKS_SOURCE=local node scripts/build-works.mjs`
+(берёт локальные каталоги `conterra/`, `aureon/`, `nordline/`, `olea/`).
 
 Исходники `vectora/` и `datum/` остаются в репозитории как локальные черновики: на сайте
 они не смонтированы, но запускаются отдельно (`cd vectora && npm run dev` — порт 3400,
 `cd datum && npm run dev` — порт 3600).
 
-Сборка статическая: скрипт собирает все приложения из списка `apps` с `output: "export"`
-и `basePath`, кладёт результат в `frontend/public/works/<slug>`, обложку — в
-`frontend/public/works-covers/`, и пишет список маршрутов в `frontend/works-routes.json`.
-Реврайты `/works/... → ...html` — в `frontend/next.config.ts`.
-
-```bash
-node scripts/build-works.mjs   # после правок в любой витрине
-cd frontend && npm run build
-```
-
 Собранные файлы коммитятся: Docker-сборка `frontend` копирует `public/` целиком, поэтому
-на сервере достаточно `bash scripts/deploy.sh`. Формы на этих страницах демонстрационные —
+на сервере достаточно `bash scripts/deploy.sh`. Формы на витринах демонстрационные —
 они проверяют поля, но ничего не отправляют.
 
 ### Как устроен AI-консультант

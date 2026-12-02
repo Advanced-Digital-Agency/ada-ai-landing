@@ -25,6 +25,7 @@ certbot/
 
 # Локальные служебные файлы и логи
 .tmp/
+.works-src/
 *.log
 *.pid
 npm-debug.log*
