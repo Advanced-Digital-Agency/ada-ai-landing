@@ -32,6 +32,7 @@
     "repo": "Advanced-Digital-Agency/Snabprom",
     "kind": "vite",
     "out": "dist",
+    "rewriteAssets": true,
     "cover": "public/images/hero.jpg"
   },
   {

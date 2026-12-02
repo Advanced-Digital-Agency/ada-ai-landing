@@ -197,7 +197,9 @@ for (const work of works) {
     throw new Error(`[works] ${work.slug}: индексная страница не собралась`);
   }
 
-  if (work.kind === "vite") rewritePublicAssets(outDir, work.slug);
+  // Только для витрин с абсолютными путями в коде: где картинки уже резолвятся
+  // через import.meta.env.BASE_URL, повторный префикс сломает их.
+  if (work.kind === "vite" && work.rewriteAssets) rewritePublicAssets(outDir, work.slug);
 
   const targetDir = path.join(root, "frontend", "public", "works", work.slug);
   rmSync(targetDir, { recursive: true, force: true });
